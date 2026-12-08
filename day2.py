@@ -17,10 +17,9 @@ program = Counter(text)
 curr, dist = 'r', 0
 while program:
     dist_options = {option : get_dist((curr, option)) for option in program}
-    best, best_dist = max(dist_options.items(), key=lambda c : c[1])
+    curr, best_dist = max(dist_options.items(), key=nth(1))
     dist += best_dist
-    program[best] -= 1
-    if not program[best]: del program[best]
-    curr = best
+    program[curr] -= 1
+    if not program[curr]: del program[curr]
 
 print('Part 2:', dist)

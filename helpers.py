@@ -25,7 +25,11 @@ lmap = lambda f,L : list(map(f, L))
 
 lmap_nested = lambda f,L : lmap(partial(lmap, f), L)
 
+lmap_nested_npa = lambda f,L : npa(lmap(partial(lmap, f), L))
+
 identity = lambda x : x
+
+nth = lambda n : lambda L : L[n]
 
 mesh = lambda *a : it.product(*map(range, a))
 
